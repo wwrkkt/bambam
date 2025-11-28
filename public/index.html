@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatWorld - Мир кошек</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #667eea;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-content {
+            background: white;
+            padding: 4rem 2rem;
+            margin: 3rem auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .content-text h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .facts-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .facts-list li {
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .cat-img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .breeds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .breed-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .breed-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .breed-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .breed-info {
+            padding: 1.5rem;
+        }
+
+        .breed-info h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .breed-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .detail {
+            background: #f0f0f0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .btn-small {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-small:hover {
+            background: #5568d3;
+        }
+
+        .cta-section {
+            background: white;
+            padding: 4rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .cta-section h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5568d3;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .error-message {
+            background: #f44336;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">🐱 CatWorld</a>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active">Главная</a>
+                <a href="#breeds" class="nav-link">Породы</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Добро пожаловать в мир кошек!</h1>
+            <p class="hero-subtitle">Узнайте всё о наших пушистых друзьях</p>
+            <a href="#breeds" class="btn-primary">Узнать больше</a>
+        </div>
+
+        <!-- Features -->
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Уютные компаньоны</h3>
+                    <p>Кошки делают наш дом теплее и уютнее</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Преданные друзья</h3>
+                    <p>Они всегда рядом в трудную минуту</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Игривые натуры</h3>
+                    <p>С ними никогда не бывает скучно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content container">
+        <div class="content-grid">
+            <div class="content-text">
+                <h2>Интересные факты о кошках</h2>
+                <p>
+                    Кошки - удивительные создания, которые живут рядом с человеком уже тысячи лет. Они обладают уникальными
+                    способностями и характеристиками.
+                </p>
+                <ul class="facts-list">
+                    <li>✨ Кошки спят 12-16 часов в день</li>
+                    <li>✨ У них отличное ночное зрение</li>
+                    <li>✨ Могут издавать более 100 различных звуков</li>
+                    <li>✨ Усы помогают им ориентироваться в пространстве</li>
+                </ul>
+                <button class="btn-primary">Узнать больше</button>
+            </div>
+            <div>
+                <img src="/cute-orange-cat.png" alt="Милый кот" class="cat-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Breeds Section -->
+    <section id="breeds" class="container">
+        <div class="page-header">
+            <h1>Популярные породы кошек</h1>
+            <p>Познакомьтесь с самыми любимыми породами</p>
+        </div>
+
+        <div class="breeds-grid">
+            <div class="breed-card">
+                <img src="/british-shorthair.png" alt="Британская короткошерстная" class="breed-img">
+                <div class="breed-info">
+                    <h3>Британская короткошерстная</h3>
+                    <p>Спокойные и дружелюбные кошки с плюшевой шерстью и круглыми щечками.</p>
+                    <div class="breed-details">
+                        <span class="detail">Характер: Спокойный</span>
+                        <span class="detail">Уход: Простой</span>
+                        <span class="detail">Размер: Средний</span>
+                    </div>
+                    <button class="btn-small">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="breed-card">
+                <img src="/maine-coon-cat.png" alt="Мейн-кун" class="breed-img">
+                <div class="breed-info">
+                    <h3>Мейн-кун</h3>
+                    <p>Одна из самых крупных домашних пород с дружелюбным характером.</p>
+                    <div class="breed-details">
+                        <span class="detail">Характер: Дружелюбный</span>
+                        <span class="detail">Уход: Регулярный</span>
+                        <span class="detail">Размер: Крупный</span>
+                    </div>
+                    <button class="btn-small">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="breed-card">
+                <img src="/siamese-cat.png" alt="Сиамская" class="breed-img">
+                <div class="breed-info">
+                    <h3>Сиамская</h3>
+                    <p>Элегантные кошки с характерным окрасом и голубыми глазами.</p>
+                    <div class="breed-details">
+                        <span class="detail">Характер: Общительный</span>
+                        <span class="detail">Уход: Простой</span>
+                        <span class="detail">Размер: Средний</span>
+                    </div>
+                    <button class="btn-small">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="breed-card">
+                <img src="/fluffy-persian-cat.png" alt="Персидская" class="breed-img">
+                <div class="breed-info">
+                    <h3>Персидская</h3>
+                    <p>Роскошная длинная шерсть и спокойный темперамент.</p>
+                    <div class="breed-details">
+                        <span class="detail">Характер: Спокойный</span>
+                        <span class="detail">Уход: Тщательный</span>
+                        <span class="detail">Размер: Средний</span>
+                    </div>
+                    <button class="btn-small">Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <div class="cta-section">
+            <h2>Свяжитесь с нами</h2>
+            <p>Есть вопросы? Заполните форму обратной связи, и мы ответим вам в ближайшее время!</p>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Отправить</button>
+                
+                <div class="success-message" id="successMessage">
+                    Сообщение успешно отправлено!
+                </div>
+                
+                <div class="error-message" id="errorMessage">
+                    Ошибка при отправке. Попробуйте еще раз.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CatWorld. Все права защищены.</p>
+            <p>Сделано с ❤️ для любителей кошек</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('.submit-btn');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value
+            };
+            
+            try {
+                const response = await fetch('/api/send-to-telegram', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    successMsg.style.display = 'block';
+                    e.target.reset();
+                } else {
+                    errorMsg.style.display = 'block';
+                }
+            } catch (error) {
+                errorMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить';
+            }
+        });
+    </script>
+</body>
+</html>
